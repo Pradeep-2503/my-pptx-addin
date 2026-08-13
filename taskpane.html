@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Slide Helper</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- This script connects the page to PowerPoint. It MUST be loaded from Microsoft's CDN. -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #faf9f8;
+      color: #201f1e;
+    }
+    h1 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    p.subtitle {
+      font-size: 12px;
+      color: #605e5c;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      margin-top: 14px;
+    }
+    textarea, input[type="color"] {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px;
+      border: 1px solid #c8c6c4;
+      border-radius: 4px;
+    }
+    textarea {
+      height: 70px;
+      resize: vertical;
+    }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      background: #6b4eff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #5a3fe0;
+    }
+    #status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #107c10;
+    }
+    #status.error {
+      color: #d13438;
+    }
+  </style>
+</head>
+<body>
+  <h1>Slide Helper</h1>
+  <p class="subtitle">Insert a styled text box onto the current slide.</p>
+
+  <label for="boxText">Text</label>
+  <textarea id="boxText">Your headline here</textarea>
+
+  <label for="boxColor">Text color</label>
+  <input type="color" id="boxColor" value="#6b4eff" />
+
+  <button id="insertBtn">Insert onto slide</button>
+  <div id="status"></div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
